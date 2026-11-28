@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plataforma Académica CALO</title>
+<meta name="description" content="Documentación de Física y Electromagnetismo para estudiantes de la ESIME Zacatenco del IPN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="brand" href="#inicio">
+        <span class="logo"><img src="img/logo-icono.png" alt="" width="160" height="118"></span>
+        <span><b>Plataforma Académica CALO</b><small>ESIME Zacatenco · IPN</small></span>
+      </a>
+      <div class="links">
+        <a href="#categorias">Categorías</a>
+        <a href="#visor">Visor</a>
+        <a href="#simuladores">Simuladores</a>
+        <a href="#nosotros">Misión y visión</a>
+        <a class="cta" href="#visor">Abrir visor</a>
+      </div>
+    </nav>
+    <div class="hero-body" id="inicio">
+      <figure class="id-card"><img src="img/logo-calo.png" alt="CALO, Plataforma Académica" width="470" height="400"></figure>
+      <span class="eyebrow"><i class="pulse" aria-hidden="true"></i>Electricidad y Magnetismo · ESIME Zacatenco</span>
+      <h1>Toda la <span>Electricidad y el Magnetismo</span> del curso, en un solo lugar</h1>
+      <p class="lead">Presentaciones de clase, prácticas de laboratorio, ejercicios y simuladores de Electricidad y Magnetismo para estudiantes de la ESIME Zacatenco. Consulta cada documento directamente en tu navegador, sin instalar nada.</p>
+      <div class="hero-actions">
+        <a class="btn btn-green" href="#categorias">Explorar categorías</a>
+        <a class="btn btn-ghost" href="#visor">Ir al visor</a>
+      </div>
+      <div class="stats">
+        <div><strong>5</strong>presentaciones</div>
+        <div><strong>7</strong>prácticas descargables</div>
+        <div><strong>14</strong>simuladores</div>
+      </div>
+    </div>
+  </div>
+  <div class="formulas" aria-label="Fórmulas del curso">
+    <div class="formulas-track">
+      <span>F = k·q₁q₂ / r²</span><span>∮ E·dA = Q / ε₀</span><span>V = I·R</span><span>C = ε₀A / d</span><span>ΣI = 0</span><span>F = q(E + v × B)</span><span>B = μ₀I / 2πr</span><span>ε = −dΦ<sub>B</sub>/dt</span><span>U = ½CV²</span><span>∮ B·dl = μ₀I + μ₀ε₀ dΦ<sub>E</sub>/dt</span>
+      <span aria-hidden="true">F = k·q₁q₂ / r²</span><span aria-hidden="true">∮ E·dA = Q / ε₀</span><span aria-hidden="true">V = I·R</span><span aria-hidden="true">C = ε₀A / d</span><span aria-hidden="true">ΣI = 0</span><span aria-hidden="true">F = q(E + v × B)</span><span aria-hidden="true">B = μ₀I / 2πr</span><span aria-hidden="true">ε = −dΦ<sub>B</sub>/dt</span><span aria-hidden="true">U = ½CV²</span><span aria-hidden="true">∮ B·dl = μ₀I + μ₀ε₀ dΦ<sub>E</sub>/dt</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="block" id="categorias">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Biblioteca</div><h2>Categorías de documentos</h2>
+      <p>Elige una categoría y ábrela en el visor. Cada tarjeta filtra la biblioteca por tema.</p></div>
+    </div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section class="block viewer-sec" id="visor">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Visor en línea</div><h2>Visor de documentos</h2>
+      <p>Busca por categoría o por nombre. Los documentos se consultan aquí mismo, página por página.</p></div>
+    </div>
+    <div class="viewer">
+      <aside class="side">
+        <div>
+          <label class="lbl" for="cat">Categoría</label>
+          <select id="cat"></select>
+        </div>
+        <div>
+          <label class="lbl" for="q">Buscar</label>
+          <input id="q" type="search" placeholder="Nombre del documento">
+        </div>
+        <ul class="docs" id="docs" aria-label="Documentos"></ul>
+        <p class="note">Las presentaciones son solo de consulta en línea. Las prácticas de laboratorio se pueden descargar con el botón "Descargar PDF".</p>
+      </aside>
+      <div class="stage">
+        <div class="toolbar">
+          <span class="name" id="docName">Sin documento</span>
+          <button class="tb" id="prev" aria-label="Página anterior">‹</button>
+          <span class="pg"><input id="pageIn" type="number" min="1" value="1" aria-label="Página"> / <span id="pageCount">–</span></span>
+          <button class="tb" id="next" aria-label="Página siguiente">›</button>
+          <button class="tb" id="zout" aria-label="Alejar">−</button>
+          <span class="zoom" id="zoomLbl">100%</span>
+          <button class="tb" id="zin" aria-label="Acercar">+</button>
+          <button class="tb" id="fit">Ajustar</button>
+          <button class="tb" id="full" aria-pressed="false">Pantalla completa</button>
+          <a class="tb dl" id="dl" hidden>Descargar PDF</a>
+        </div>
+        <div class="canvas-wrap" id="view"><p class="status">Selecciona un documento de la lista.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="simuladores">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Laboratorio virtual</div><h2>Simuladores</h2>
+      <p>Experimenta con los temas del curso. Cada simulador se abre en una pestaña nueva, en el sitio de su autor.</p></div>
+    </div>
+    <div id="sims"></div>
+  </div>
+</section>
+
+<section class="block" id="nosotros">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Quiénes somos</div><h2>Misión y visión</h2></div></div>
+    <div class="mv">
+      <article class="m"><h3><i></i>Misión</h3>
+        <p>Proporcionar a los estudiantes de la ESIME Zacatenco del Instituto Politécnico Nacional una plataforma web confiable, organizada y de fácil acceso que centralice documentación académica relacionada con Física y Electromagnetismo, facilitando el estudio, la consulta y el reforzamiento de los contenidos de sus materias, y contribuyendo a mejorar su desempeño académico mediante recursos claros, actualizados y elaborados con enfoque educativo.</p></article>
+      <article class="v"><h3><i></i>Visión</h3>
+        <p>Ser una plataforma de referencia dentro de la ESIME Zacatenco y del IPN, reconocida por la calidad, organización y utilidad de su documentación de Física y Electromagnetismo, consolidándose como un apoyo digital confiable para los estudiantes, fomentando el aprendizaje autónomo, la colaboración académica y la mejora continua de los recursos educativos disponibles.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span><b>Plataforma Académica CALO</b> · Documentación de Física y Electromagnetismo</span><span>ESIME Zacatenco · Instituto Politécnico Nacional</span><span class="copy">© 2026 Grupo SINAMEC. Todos los derechos reservados.</span></div></footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="documentos/documentos.js"></script>
+<script src="js/app.js"></script>
+<script src="js/fondo.js"></script>
+</body>
+</html>
